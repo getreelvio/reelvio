@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reelvio — Your agent makes the video. Reelvio ships it.</title>
+  <meta name="description" content="Reelvio is the execution layer for agent-run video channels. Your AI agent submits a finished video; Reelvio converts it for every platform, uploads on schedule, and reports performance back to your agent.">
+  <link rel="canonical" href="https://reelvio.io/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Reelvio">
+  <meta property="og:title" content="Reelvio — Your agent makes the video. Reelvio ships it.">
+  <meta property="og:description" content="Submit once via MCP, CLI, or API. Reelvio converts, schedules, and uploads to YouTube Shorts, Instagram Reels, and TikTok — then returns performance data to your agent. $29/mo in beta.">
+  <meta property="og:url" content="https://reelvio.io/">
+  <!-- TODO: add og:image (1200x630) once a brand asset exists -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Reelvio — Your agent makes the video. Reelvio ships it.">
+  <meta name="twitter:description" content="The execution layer for agent-run video channels. Conversion, scheduled uploads, and performance feedback — no dashboard.">
+
+  <style>
+    :root {
+      --bg: #faf7f1;
+      --surface: #ffffff;
+      --surface-soft: #f3eee4;
+      --text: #24211c;
+      --muted: #5f594e;
+      --faint: #8a8272;
+      --border: #e3dccb;
+      --gold: #a97e22;
+      --gold-soft: #c9a44a;
+      --radius: 14px;
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Noto Sans", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .wordmark .mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      flex: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 15px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      border: 1px solid var(--text);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+    .btn-primary:hover { background: #3a362e; border-color: #3a362e; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--faint); }
+    .btn-small {
+      padding: 9px 18px;
+      font-size: 15px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 104px 0 88px;
+      text-align: center;
+    }
+    .eyebrow {
+      margin: 0 0 24px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    h1 {
+      margin: 0 auto 28px;
+      max-width: 820px;
+      font-size: clamp(40px, 6vw, 64px);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    h1 .accent {
+      box-shadow: inset 0 -0.32em 0 rgba(201, 164, 74, 0.35);
+    }
+    .subhead {
+      margin: 0 auto 40px;
+      max-width: 680px;
+      font-size: 19px;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .cta-note {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--faint);
+    }
+
+    /* ---------- Pipeline strip ---------- */
+    .pipeline {
+      padding: 0 0 96px;
+    }
+    .pipeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+    .step .step-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .step .step-title {
+      display: block;
+      font-weight: 650;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .step .step-desc {
+      display: block;
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .arrow {
+      color: var(--gold-soft);
+      font-size: 20px;
+      line-height: 1;
+    }
+    .code-note {
+      margin: 18px 0 0;
+      text-align: center;
+      font-size: 14.5px;
+      color: var(--faint);
+    }
+    .code-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      color: var(--muted);
+    }
+
+    /* ---------- Sections ---------- */
+    section.block {
+      padding: 88px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 56px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17.5px;
+    }
+
+    /* ---------- Features ---------- */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .feature .num {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .feature h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+    }
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* ---------- Differentiation ---------- */
+    .diff {
+      max-width: 760px;
+    }
+    .diff blockquote {
+      margin: 0 0 28px;
+      padding: 4px 0 4px 28px;
+      border-left: 3px solid var(--gold-soft);
+      font-size: clamp(20px, 2.6vw, 24px);
+      line-height: 1.5;
+      letter-spacing: -0.015em;
+      font-weight: 550;
+    }
+    .diff p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .diff p + p { margin-top: 16px; }
+
+    /* ---------- Pricing ---------- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+    }
+    .price-card .plan {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .price {
+      margin: 0 0 6px;
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .price .per {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+    .price-sub {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+    .includes {
+      margin: 0 0 32px;
+      padding: 0;
+      list-style: none;
+    }
+    .includes li {
+      padding: 10px 0 10px 26px;
+      position: relative;
+      border-top: 1px solid var(--border);
+      font-size: 16px;
+    }
+    .includes li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 20px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+    }
+    .price-card .btn { width: 100%; text-align: center; }
+    .price-fine {
+      margin: 16px 0 0;
+      font-size: 14px;
+      color: var(--faint);
+      text-align: center;
+    }
+    .pricing-copy p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .pricing-copy p strong { color: var(--text); font-weight: 650; }
+
+    /* ---------- Final CTA ---------- */
+    .final {
+      text-align: center;
+      padding: 104px 0;
+      border-top: 1px solid var(--border);
+    }
+    .final h2 { margin-bottom: 18px; }
+    .final .lead {
+      margin: 0 auto 40px;
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 17.5px;
+    }
+    .trust {
+      margin: 48px auto 0;
+      max-width: 560px;
+      font-size: 15px;
+      color: var(--faint);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 44px;
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14.5px;
+      color: var(--faint);
+    }
+    .footer-row .wordmark { font-size: 16px; color: var(--text); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+      .features { grid-template-columns: 1fr; gap: 36px; }
+      .pricing-grid { grid-template-columns: 1fr; gap: 40px; }
+      .pipeline-card {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 32px 28px;
+      }
+      .arrow { transform: rotate(90deg); justify-self: start; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .nav-links a:not(.btn) { display: none; }
+      .hero { padding: 72px 0 64px; }
+      .pipeline { padding-bottom: 72px; }
+      section.block { padding: 64px 0; }
+      .final { padding: 72px 0; }
+      .price-card { padding: 32px 26px; }
+      .cta-row .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>Reelvio</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#why">Why Reelvio</a>
+        <a href="#pricing">Pricing</a>
+        <!-- TODO: replace href with the live waitlist form URL (Tally/Google Forms) once opened -->
+        <a class="btn btn-primary btn-small" href="https://tally.so/r/Eq0zzX">Join the waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="wrap hero">
+      <p class="eyebrow">For agent-run video channels</p>
+      <h1>Your agent makes the video. <span class="accent">Reelvio ships it.</span></h1>
+      <p class="subhead">Reelvio is the execution layer for agent-run video channels. Your AI agent submits a finished video; Reelvio converts it for every platform, uploads on schedule, and reports performance back to your agent. You never open a dashboard.</p>
+      <div class="cta-row">
+        <!-- TODO: replace href with the live waitlist form URL (Tally/Google Forms) once opened -->
+        <a class="btn btn-primary" href="https://tally.so/r/Eq0zzX">Join the waitlist</a>
+        <!-- TODO: replace href with the live pre-order checkout link once opened -->
+        <a class="btn btn-secondary" href="#preorder">Pre-order early access — $29/mo, locked for life</a>
+      </div>
+      <p class="cta-note">Opening access in small batches. Beta pricing locked for early pre-orders.</p>
+    </div>
+
+    <!-- Pipeline strip -->
+    <div class="wrap pipeline" aria-label="How Reelvio works, in brief">
+      <div class="pipeline-card">
+        <div class="step">
+          <span class="step-label">Your agent</span>
+          <span class="step-title">Submits one finished video</span>
+          <span class="step-desc">One file plus metadata, via MCP, CLI, or API.</span>
+        </div>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+        <div class="step">
+          <span class="step-label">Reelvio</span>
+          <span class="step-title">Converts and uploads everywhere</span>
+          <span class="step-desc">Platform-ready versions, scheduled on your accounts.</span>
+        </div>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+        <div class="step">
+          <span class="step-label">Back to your agent</span>
+          <span class="step-title">Performance, structured</span>
+          <span class="step-desc">Views, retention, and engagement — ready for the next video.</span>
+        </div>
+      </div>
+      <p class="code-note">Called the way agents already work: <code>submit_video</code> &middot; <code>list_channels</code> &middot; <code>get_performance</code></p>
+    </div>
+
+    <!-- Features -->
+    <section class="block" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>One submission. The whole pipeline runs itself.</h2>
+          <p>Everything after &ldquo;the video is finished&rdquo; — the part that still eats your evenings — handled end to end.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <span class="num">01</span>
+            <h3>Submit once, ship everywhere</h3>
+            <p>Your agent sends one video file and metadata via MCP, CLI, or API. Reelvio renders platform-ready versions — 9:16, 1:1, 16:9, burned-in captions, thumbnails — and queues them for YouTube Shorts, Instagram Reels, and TikTok.</p>
+          </div>
+          <div class="feature">
+            <span class="num">02</span>
+            <h3>Scheduled uploads with your accounts</h3>
+            <p>Connect your channels once. Reelvio holds the credentials, handles each platform&rsquo;s upload rules and retries, and publishes on your schedule — even while you&rsquo;re offline.</p>
+          </div>
+          <div class="feature">
+            <span class="num">03</span>
+            <h3>Performance back to your agent</h3>
+            <p>Views, retention, and engagement are collected and returned to your agent in structured form, so tomorrow&rsquo;s video is made with yesterday&rsquo;s numbers. The loop closes itself.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Differentiation -->
+    <section class="block" id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Not another scheduling tool.</h2>
+        </div>
+        <div class="diff">
+          <blockquote>Scheduling tools post what you give them. Reelvio runs the whole pipeline: conversion, captions, thumbnails, upload, and the performance feedback loop — built for agents, not dashboards. If a human has to log in to make it work, we failed.</blockquote>
+          <p>Postiz and Spoolt schedule posts. Reelvio executes the pipeline around the post: your agent submits one finished video, and Reelvio converts it for YouTube Shorts, Instagram Reels, and TikTok, uploads on schedule with your connected accounts, and returns structured performance data to your agent.</p>
+          <p>One submission, every platform, numbers back — no dashboard, no manual re-uploads, no single-platform lock-in.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="block" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Simple pricing while in beta.</h2>
+          <p>One plan. No per-seat math, no token markups.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card" id="preorder">
+            <p class="plan">Beta plan</p>
+            <p class="price">$29<span class="per"> / month</span></p>
+            <p class="price-sub">Early-bird pre-orders lock this price for life.</p>
+            <ul class="includes">
+              <li>Connected channels — YouTube Shorts, Instagram Reels, TikTok</li>
+              <li>Platform conversion: formats, captions, thumbnails</li>
+              <li>Scheduled uploads with retries, on your accounts</li>
+              <li>Structured performance reports back to your agent</li>
+              <li>MCP, CLI, and API access</li>
+            </ul>
+            <!-- TODO: replace href with the live pre-order checkout link once opened -->
+            <a class="btn btn-primary" href="#preorder">Pre-order early access — $29</a>
+            <p class="price-fine">First month included. Refundable any time before launch. Pre-orders are onboarded first.</p>
+          </div>
+          <div class="pricing-copy">
+            <p><strong>No LLM markups.</strong> Reelvio runs deterministic processing only, so you never pay for tokens twice. Your agent thinks; Reelvio executes.</p>
+            <p><strong>Why pre-order?</strong> Access opens in small batches, and pre-orders get onboarded first — with beta pricing locked for life, even as the plan grows.</p>
+            <p><strong>Not ready?</strong> Join the waitlist instead and tell us how your agent ships video today. That answer shapes what we build first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <div class="wrap final" id="waitlist">
+      <h2>Let your agent finish the job.</h2>
+      <p class="lead">We&rsquo;re opening access in small batches. Join the waitlist and tell us how your agent ships video today — or pre-order to be onboarded first.</p>
+      <div class="cta-row">
+        <!-- TODO: replace href with the live waitlist form URL (Tally/Google Forms) once opened -->
+        <a class="btn btn-primary" href="https://tally.so/r/Eq0zzX">Join the waitlist</a>
+        <!-- TODO: replace href with the live pre-order checkout link once opened -->
+        <a class="btn btn-secondary" href="#preorder">Pre-order early access — $29/mo</a>
+      </div>
+      <p class="trust">Built by a solo developer running an agent-operated channel in public. No fake logos, no inflated numbers — just the pipeline we use ourselves.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>Reelvio</a>
+      <span>reelvio.io — the execution layer for agent-run video channels. · <a href="/privacy">Privacy</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
