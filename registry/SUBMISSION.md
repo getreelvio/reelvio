@@ -3,7 +3,7 @@
 ## 현재 상태
 
 - GitHub 저장소: https://github.com/getreelvio/reelvio (공개)
-  - `getreelvio` 조직은 GitHub REST API로 생성 불가(POST /organizations → 404, github.com에서는 웹 UI로만 생성 가능). 그래서 개인 계정 `dngusensclau` 아래 만들었다.
+  - `getreelvio` 조직 생성 완료(2026-12-21), 저장소는 getreelvio/reelvio로 이전됨.
   - 조직을 웹에서 만들면 저장소를 `getreelvio/reelvio`로 이전(Transfer)하면 URL 리다이렉트가 유지된다.
 - `mcp-publisher` CLI: 이 VM에 설치 안 됨 (PATH, ~/.local/bin, ~/go/bin 모두 없음). 설치는 엔드포인트 준비 후 진행.
 
