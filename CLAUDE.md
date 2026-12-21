@@ -49,7 +49,7 @@
 4. 유통: MCP 레지스트리 → Smithery → Claude 플러그인 → GitHub 오픈소스 코어.
    Product Hunt/Indie Hackers/Show HN은 3주차(1/12 이후) 증폭용.
    채널 기여도는 UTM + 폼 유입 경로 질문으로 측정.
-5. X/인스타 핸들 getreelvio 확보 여부 미확인.
+5. X 핸들 @getreelvio 확보 완료(2026-12-21), 표시 이름 Reelvio. 인스타 핸들은 미확보.
 
 ## 작업 규칙
 
