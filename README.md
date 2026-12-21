@@ -25,7 +25,7 @@ Scheduling tools post what you give them. Reelvio executes the pipeline around t
 
 ## Install
 
-<!-- TODO: finalize once the hosted MCP endpoint is live -->
+<!-- endpoint: https://reelvio.io/mcp (workers.dev fallback live) -->
 
 Reelvio runs as a hosted MCP server. Point your agent at the remote endpoint:
 

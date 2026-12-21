@@ -3,7 +3,7 @@
 ## 완료
 
 - 랜딩 `index.html`, 개인정보처리방침 `privacy.html`(/privacy), `CNAME`(reelvio.io), `.nojekyll`을 저장소 루트에 커밋·푸시
-- GitHub Pages 활성화 (main 브랜치 루트) — `https://dngusensclau.github.io/reelvio/`에서 서빙, 커스텀 도메인 reelvio.io 지정됨
+- GitHub Pages 활성화 (main 브랜치 루트) — `https://getreelvio.github.io/reelvio/`에서 서빙, 커스텀 도메인 reelvio.io 지정됨
 - MCP 스텁 Worker 코드 `worker/` (로컬 테스트 통과: initialize/tools/list/tools/call)
 
 ## 부모가 브라우저로 해야 할 것 (Cloudflare 계정 접근 필요)
@@ -16,7 +16,7 @@
 | A | @ | 185.199.109.153 | DNS only |
 | A | @ | 185.199.110.153 | DNS only |
 | A | @ | 185.199.111.153 | DNS only |
-| CNAME | www | dngusensclau.github.io | DNS only |
+| CNAME | www | getreelvio.github.io | DNS only |
 
 기존에 같은 이름의 기본 레코드가 있으면 교체한다.
 추가 후 GitHub 저장소 Settings → Pages에서 DNS check 통과와 HTTPS 인증서 발급을 기다리고, "Enforce HTTPS"를 켠다.
