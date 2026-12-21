@@ -74,3 +74,18 @@
 - 현역 복무 중 영리활동 제한 확인 (런칭 전 필수)
 - 국내 사업자등록·세무 처리
 - YouTube API 쿼터 증설 가능성 (규모 확장 시)
+
+## 리뷰 반영 수정 (2026-12-21, 3모델 리뷰)
+
+- 변환 파이프라인 제거. MVP는 규격 검증 후 pass-through 업로드. ffmpeg VPS 없음, Cloudflare(Workers·R2·D1·Cron) 안에서 완결.
+- submit_video는 파일 직접 수신이 아니라 R2 서명 URL을 발급하고 에이전트가 그 URL로 업로드하는 방식. 또는 공개 URL pull.
+- 도구 추가: get_job_status, cancel_job. submit_video에 중복 방지 키(idempotency key) 필수.
+- 예약은 Cloudflare Queues(최대 지연 12시간) 대신 DB 스케줄링 + Cron.
+- YouTube 쿼터를 핵심 리스크로 승격. 기본 쿼터 기준 전체 고객 합산 하루 약 6편 상한(공식 문서 재확인 필요). 쿼터 증설 감사 통과가 사업 성립 조건.
+- 플랫폼 심사 선제출: 검증 기간 중 최소 OAuth 연결 화면을 만들어 YouTube 심사 신청. 검증 통과 후 신청은 늦다.
+- TikTok 확장은 사람 개입 요건과 충돌해 불확실로 표시.
+- 성과 루프 차별화는 시청 지속률·리텐션(YouTube Analytics API)까지 포함해야 성립. 조회수만으로는 부족.
+- 베타 결제는 Gumroad 유지, Paddle은 정식 런칭 때. CLI 후순위, MCP+REST만.
+- 고객별 사용량 제한(월 영상 수·파일 크기) 설계에 포함. API 키 발급/폐기, OAuth 토큰 암호화 보관, 권한 철회 처리 명시.
+- AI 생성 콘텐츠 표시(YouTube 합성 미디어 필드 등) 업로드 시 기본 적용.
+- 랜딩의 3개 플랫폼 문구와 MVP(YouTube 우선) 범위 정합성 점검, 선주문자에게 고지.
