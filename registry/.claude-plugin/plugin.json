@@ -1,0 +1,29 @@
+{
+  "author": {
+    "name": "Reelvio",
+    "url": "https://reelvio.io"
+  },
+  "description": "Execution layer for agent-run video channels: submit a finished video, Reelvio converts it for YouTube Shorts, Instagram Reels, and TikTok, uploads on schedule, and reports performance back to your agent.",
+  "homepage": "https://reelvio.io",
+  "keywords": [
+    "mcp",
+    "video",
+    "shorts",
+    "reels",
+    "tiktok",
+    "youtube",
+    "agent",
+    "automation"
+  ],
+  "license": "MIT",
+  "mcpServers": {
+    "reelvio": {
+      "type": "http",
+      "url": "https://reelvio.io/mcp"
+    }
+  },
+  "name": "reelvio",
+  "repository": "https://github.com/getreelvio/reelvio",
+  "version": "0.1.0",
+  "privacyPolicyUrl": "https://reelvio.io/privacy"
+}
