@@ -5,7 +5,7 @@
 Reelvio is the execution layer for agent-run video channels. Your AI agent submits a finished video; Reelvio converts it for every platform, uploads on schedule, and reports performance back to your agent. You never open a dashboard.
 
 > **Status: early access.** Reelvio is in validation and not publicly launched yet.
-> Join the waitlist: https://reelvio.io <!-- TODO: replace with the waitlist form link -->
+> Join the waitlist: https://tally.so/r/Eq0zzX
 
 ## How it works
 
@@ -46,7 +46,7 @@ Reelvio runs as a hosted MCP server. Point your agent at the remote endpoint:
 Claude Code users will also be able to install Reelvio as a plugin:
 
 ```
-/plugin marketplace add dngusensclau/reelvio
+/plugin marketplace add getreelvio/reelvio
 /plugin install reelvio@reelvio
 ```
 
@@ -58,7 +58,7 @@ Claude Code users will also be able to install Reelvio as a plugin:
 
 We're opening access in small batches. Join the waitlist and tell us how your agent ships video today:
 
-**https://reelvio.io** <!-- TODO: replace with the waitlist form link -->
+**https://tally.so/r/Eq0zzX**
 
 Built by a solo developer running an agent-operated channel in public. No fake logos, no inflated numbers — just the pipeline we use ourselves.
 
