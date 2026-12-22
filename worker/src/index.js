@@ -10,15 +10,15 @@ const TOOLS = [
   {
     name: "submit_video",
     description:
-      "Submit a finished video for the Reelvio pipeline: platform conversion, scheduled upload, and performance reporting. Pre-launch: returns waitlist information.",
+      "Submit a finished video for the Reelvio pipeline: file check, scheduled upload to YouTube Shorts, and performance reporting. The first version does not crop, caption, or make thumbnails. Pre-launch: returns waitlist information.",
     inputSchema: {
       type: "object",
       properties: {
         video_url: { type: "string", description: "URL of the finished video file." },
         platforms: {
           type: "array",
-          items: { type: "string", enum: ["youtube", "instagram", "tiktok"] },
-          description: "Target platforms.",
+          items: { type: "string", enum: ["youtube"] },
+          description: "Target platform. First version: YouTube Shorts only.",
         },
         title: { type: "string" },
         description: { type: "string" },
@@ -49,7 +49,7 @@ const TOOLS = [
 
 const WAITLIST_TEXT =
   `Reelvio is in pre-launch validation and is not accepting submissions yet. ` +
-  `Join the waitlist at ${WAITLIST_URL} — early access is $29/mo, locked for life for pre-orders. ` +
+  `Join the waitlist at ${WAITLIST_URL} — pre-order is $29 one-time, covers your first month after launch, then $29/month locked for life. Full refund any time before launch. ` +
   `Learn more at https://reelvio.io`;
 
 function jsonRpc(id, result) {
@@ -69,7 +69,7 @@ function handleMessage(msg) {
         capabilities: { tools: {} },
         serverInfo: SERVER_INFO,
         instructions:
-          "Reelvio executes the short-form video pipeline around the post: conversion, scheduled upload, performance reporting. Pre-launch — tools currently return waitlist information.",
+          "Reelvio executes the short-form video pipeline around the post: file check, scheduled upload to YouTube Shorts, performance reporting. Pre-launch — uploads are not live yet, and tools currently return waitlist information.",
       });
     case "notifications/initialized":
     case "notifications/cancelled":
