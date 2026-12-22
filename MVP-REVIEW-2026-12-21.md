@@ -16,9 +16,9 @@
 
 ## 모델별 추가 지적
 
-- Claude: AI 생성 콘텐츠 표시 필드(YouTube 합성 미디어, TikTok AIGC), YouTube 데이터 보관 정책(30일 갱신/삭제), 입대 후 운영 주체·실패 알림·자동 중단 장치, Instagram Login API 요건 재확인.
+- Claude: AI 생성 콘텐츠 표시 필드(YouTube 합성 미디어, TikTok AIGC), YouTube 데이터 보관 정책(30일 갱신/삭제), 운영 주체·실패 알림·자동 중단 장치, Instagram Login API 요건 재확인.
 - Antigravity: Cloudflare Queues 최대 지연 12시간이라 며칠 뒤 예약 불가(DB 스케줄링+Cron 필요), 아키텍처 분산 과다, 현역 영리활동은 Go/No-Go 조건, Meta 비즈니스 인증에 사업자등록 필요.
-- Codex: 대기명단 30명은 약한 신호, 선주문·고객 인터뷰 중시. $29 무제한이면 쿼터·원가가 마진 잠식, 월 영상 수·파일 크기 제한 필요.
+- Codex: 대기명단은 약한 신호, 선주문·고객 인터뷰 중시. $29 무제한이면 쿼터·원가가 마진 잠식, 월 영상 수·파일 크기 제한 필요.
 
 ## 반영할 설계 수정
 
