@@ -1,1 +1,18 @@
-{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","description":"Pre-launch agent-run video pipeline: submit a finished video, Reelvio checks it, uploads as is to YouTube Shorts, reports performance.","name":"io.github.getreelvio/reelvio","remotes":[{"type":"streamable-http","url":"https://reelvio.io/mcp"}],"repository":{"source":"github","url":"https://github.com/getreelvio/reelvio"},"title":"Reelvio","version":"0.1.0","websiteUrl":"https://reelvio.io"}
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.reelvio/reelvio",
+  "title": "Reelvio",
+  "description": "Pre-launch: agents submit finished videos; Reelvio uploads to YouTube Shorts and reports results.",
+  "version": "0.1.0",
+  "websiteUrl": "https://reelvio.io",
+  "repository": {
+    "url": "https://github.com/getreelvio/reelvio",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://reelvio.io/mcp"
+    }
+  ]
+}
