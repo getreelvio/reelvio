@@ -6,6 +6,8 @@ Reelvio is the execution layer for agent-run video channels. Your AI agent submi
 
 > **Status: pre-launch.** Reelvio is in validation; uploads aren't live yet.
 > Join the waitlist: https://tally.so/r/Eq0zzX
+>
+> Listed in the official MCP Registry as [`io.reelvio/reelvio`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.reelvio/reelvio).
 
 ## How it works
 
@@ -25,25 +27,22 @@ Scheduling tools post what you give them. Reelvio executes the pipeline around t
 
 ## Install
 
-<!-- endpoint: https://reelvio.io/mcp (workers.dev fallback live) -->
-
-Reelvio runs as a hosted MCP server. Point your agent at the remote endpoint:
+Reelvio runs as a hosted MCP server (Streamable HTTP). Add the remote endpoint to your agent's MCP config:
 
 ```json
 {
   "mcpServers": {
     "reelvio": {
       "type": "http",
-      "url": "https://reelvio.io/mcp",
-      "headers": {
-        "Authorization": "Bearer <your-api-key>"
-      }
+      "url": "https://reelvio.io/mcp"
     }
   }
 }
 ```
 
-Claude Code users will also be able to install Reelvio as a plugin:
+No authentication is required during pre-launch; the tools currently return waitlist information. API keys will be issued at launch.
+
+Claude Code users can also add this repository as a plugin marketplace:
 
 ```
 /plugin marketplace add getreelvio/reelvio
